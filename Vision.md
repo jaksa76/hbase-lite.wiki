@@ -1,4 +1,4 @@
-'''java
+    '''java
     HLTable<Tweet> tweets = new HTable<Tweet>("tweets", family("cf", columns("id", "txt", "date", "usr")), new TweetConverter());
 
     // in the future we will support JPA mapping
@@ -75,4 +75,4 @@
 
     // in the future a builder for scans will be added
     TODO
-'''
+    '''
