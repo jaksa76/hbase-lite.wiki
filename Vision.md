@@ -54,25 +54,22 @@ tweets.partitionBy((Tweet t) -> t.getUserInfo().getUser())
       });
       
 // you can chain map functions
-TODO
+tweets.map((Tweet t) -> t.getUserInfo()).map((UserInfo info) -> info.getUser())
+      .reduce((Iterable<String> user) -> new UserStat(first(user), count(user)));
 
 // you can specify several levels of partitioning
-TODO
+tweets.partitionBy((Tweet t) -> t.getUserInfo().getUser())
+      .partitionBy((Tweet t) -> t.getDate())
+      .reduce((Iterable<Tweet> tweets) -> new UserDateStat(first(tweets).getUserInfo().getUser(), first(tweets).getDate(), count(tweets)));
 
 // but there can be only one reduce and it will trigger the execution
 
 // if you reduce to a table you can get the results
-TODO
-// or you can chain another map/reduce
-TODO
-
-// helper methods for counting, summing, averaging
-TODO
-
-// you can pass a scan before the map to filter incoming objects
-// this is used to improve performance
-TOD
-
+Iterable<UserStat> stats = tweets.partitionBy((Tweet t) -> t.getUserInfo().getUser())
+      .reduceToTable(userStatsTable, (Iterable<Tweet> tweets) -> new UserStat(first(tweets).getUserInfo().getUser(), count(tweets)))
+      .get();
+      
 // in the future a builder for scans will be added
 TODO
+
 ```
